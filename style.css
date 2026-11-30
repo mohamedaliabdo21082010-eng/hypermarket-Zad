@@ -55,11 +55,6 @@ body { background-color: var(--bg-color); color: var(--text-color); padding-bott
 .search-container input:focus { border-color: var(--primary-color); box-shadow: var(--shadow); }
 .search-icon { position: absolute; left: 30px; top: 25px; color: var(--text-muted); }
 
-/* الإعلان */
-.ad-banner { margin: 0 15px 20px; padding: 20px; border-radius: 15px; background: linear-gradient(135deg, #111 0%, #222 100%); border: 1px solid var(--primary-color); text-align: center; position: relative; overflow: hidden; }
-.ad-banner h2 { color: var(--primary-color); font-size: 24px; margin-bottom: 5px; }
-.ad-banner p { color: var(--text-muted); }
-
 /* الأقسام والمنتجات */
 .section-title { padding: 0 15px; margin-bottom: 15px; font-size: 18px; border-right: 4px solid var(--primary-color); padding-right: 10px; }
 .categories-grid { display: flex; gap: 10px; padding: 0 15px 20px; overflow-x: auto; scrollbar-width: none; }
