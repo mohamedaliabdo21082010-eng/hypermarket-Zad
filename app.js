@@ -156,17 +156,4 @@ function init() {
 }
 
 // ================= 5. عرض الأقسام =================
-function renderCategories() {
-    categoriesGrid.innerHTML = '';
-    categoriesData.forEach(cat => {
-        const div = document.createElement('div');
-        div.className = `category-card ${currentCategory === cat.id ? 'active' : ''}`;
-        div.innerHTML = `<span class="category-icon">${cat.icon}</span>
-                         <span>${currentLang === 'ar' ? cat.nameAr : cat.nameEn}</span>`;
-        div.onclick = () => {
-            currentCategory = cat.id;
-            renderCategories();
-            renderProducts();
-            document.querySelector('.products-grid').scrollIntoView({behavior: 'smooth'});
-        };
-        categoriesGr
+function renderCategories()
