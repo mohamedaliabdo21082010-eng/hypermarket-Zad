@@ -62,23 +62,14 @@
             <div class="cart-summary" id="cart-summary" style="display: none;">
                 <h3 data-ar="الإجمالي: " data-en="Total: ">الإجمالي: </h3>
                 <h3 id="cart-total">0 EGP</h3>
-                <button class="checkout-btn" id="checkout-btn" data-ar="إتمام الطلب عبر واتساب" data-en="Checkout via WhatsApp">إتمام الطلب عبر واتساب</button>
+                <button class="checkout-btn" id="checkout-btn" data-ar="إتمام الطلب" data-en="Checkout">إتمام الطلب</button>
             </div>
             <div id="empty-cart-msg" class="empty-state" data-ar="السلة فاضية!" data-en="Cart is empty!">السلة فاضية!</div>
         </section>
 
         <!-- الإعدادات -->
         <section id="account-view" class="view">
-            <h2 class="section-title" data-ar="الإعدادات والحساب" data-en="Settings & Account">الإعدادات والحساب</h2>
-
-            <!-- معلومات شخصية -->
-            <div class="settings-card">
-                <h3 data-ar="المعلومات الشخصية" data-en="Personal Information">المعلومات الشخصية</h3>
-                <input type="text" id="user-name" placeholder="الاسم بالكامل" data-ar="الاسم بالكامل" data-en="Full Name">
-                <input type="tel" id="user-phone" placeholder="رقم الموبايل" data-ar="رقم الموبايل" data-en="Phone Number">
-                <input type="text" id="user-address" placeholder="العنوان بالتفصيل" data-ar="العنوان بالتفصيل" data-en="Detailed Address">
-                <button id="save-profile" class="primary-btn" data-ar="حفظ البيانات" data-en="Save Data">حفظ البيانات</button>
-            </div>
+            <h2 class="section-title" data-ar="الإعدادات" data-en="Settings">الإعدادات</h2>
 
             <!-- إعدادات التطبيق -->
             <div class="settings-card">
@@ -133,6 +124,25 @@
         </button>
     </nav>
 
+    <!-- نافذة إتمام الطلب (Checkout Modal) -->
+    <div id="checkout-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 data-ar="بيانات التوصيل" data-en="Delivery Details">بيانات التوصيل</h2>
+            <input type="text" id="checkout-name" placeholder="الاسم بالكامل" data-ar="الاسم بالكامل" data-en="Full Name">
+            <input type="text" id="checkout-address" placeholder="العنوان (الشارع، المنطقة)" data-ar="العنوان (الشارع، المنطقة)" data-en="Address (Street, Area)">
+            <div class="row-inputs">
+                <input type="text" id="checkout-building" placeholder="رقم العمارة" data-ar="رقم العمارة" data-en="Building No.">
+                <input type="text" id="checkout-floor" placeholder="المرحلة / الدور" data-ar="المرحلة / الدور" data-en="Floor / Phase">
+            </div>
+            <input type="tel" id="checkout-phone" placeholder="رقم الموبايل" data-ar="رقم الموبايل" data-en="Phone Number">
+            
+            <div class="modal-actions">
+                <button id="cancel-checkout" class="cancel-btn" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+                <button id="confirm-checkout" class="confirm-btn" data-ar="تأكيد وإرسال للواتساب" data-en="Confirm & Send to WhatsApp">تأكيد وإرسال للواتساب</button>
+            </div>
+        </div>
+    </div>
+
     <script src="app.js"></script>
 </body>
-  </html>
+</html>
