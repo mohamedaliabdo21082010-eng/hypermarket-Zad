@@ -1,0 +1,17 @@
+{
+  "name": "Hyper Market Zad",
+  "short_name": "Zad",
+  "description": "أكبر هايبر ماركت أونلاين - زاد",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#39ff14",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
