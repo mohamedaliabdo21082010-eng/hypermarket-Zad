@@ -1,103 +1,138 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Hyper Market Zad | هايبر ماركت زاد</title>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0a0a0a">
-  <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/png" href="icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hyper Market Zad | هايبر ماركت زاد</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
 </head>
 <body class="dark-mode">
-  
-  <!-- الهيدر -->
-  <header class="top-header">
-    <div class="logo-area">
-      <img src="icon.png" alt="Zad Logo" class="logo-img">
-      <h1 data-ar="هايبر زاد" data-en="Zad Hyper">هايبر زاد</h1>
+
+    <!-- شاشة الترحيب (Splash Screen) -->
+    <div id="splash-screen">
+        <img src="icon.png" alt="Zad Logo" class="splash-logo">
+        <h1 class="splash-text">أهلاً بيك في هايبر زاد</h1>
+        <p class="splash-subtext">أكثر من مجرد ماركت</p>
     </div>
-    <div class="header-actions">
-      <button id="theme-toggle" class="icon-btn">🌙</button>
-      <button id="lang-toggle" class="icon-btn">EN</button>
+
+    <!-- الهيدر -->
+    <header class="top-header">
+        <div class="logo-area">
+            <img src="icon.png" alt="Zad Logo" class="logo-img">
+            <h1 data-ar="هايبر زاد" data-en="Zad Hyper">هايبر زاد</h1>
+        </div>
+        <div class="header-actions">
+            <button id="theme-toggle" class="icon-btn">🌙</button>
+            <button id="lang-toggle" class="icon-btn">EN</button>
+        </div>
+    </header>
+
+    <!-- البحث -->
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="ابحث عن منتج..." data-ar="ابحث عن منتج..." data-en="Search for a product...">
+        <span class="search-icon">🔍</span>
     </div>
-  </header>
 
-  <!-- شريط البحث -->
-  <div class="search-container">
-    <input type="text" id="search-input" placeholder="ابحث عن منتج..." data-ar="ابحث عن منتج..." data-en="Search for a product...">
-    <span class="search-icon">🔍</span>
-  </div>
-
-  <!-- الإعلان -->
-  <div class="ad-banner">
-    <div class="ad-content">
-      <h2 data-ar="عروض الأسبوع" data-en="Weekly Offers">عروض الأسبوع</h2>
-      <p data-ar="خصم يصل إلى 30% على قسم الألبان!" data-en="Up to 30% off on Dairy!">خصم يصل إلى 30% على قسم الألبان!</p>
+    <!-- الإعلان -->
+    <div class="ad-banner">
+        <div class="ad-content">
+            <h2 data-ar="عروض الأسبوع" data-en="Weekly Offers">عروض الأسبوع</h2>
+            <p data-ar="خصم يصل إلى 30% على قسم الألبان!" data-en="Up to 30% off on Dairy!">خصم يصل إلى 30% على قسم الألبان!</p>
+        </div>
     </div>
-  </div>
 
-  <!-- المحتوى الرئيسي (الشاشات) -->
-  <main id="main-content">
-    <!-- الصفحة الرئيسية -->
-    <section id="home-view" class="view active">
-      <h2 class="section-title" data-ar="الأقسام" data-en="Categories">الأقسام</h2>
-      <div id="categories-grid" class="categories-grid"></div>
-      
-      <h2 class="section-title" data-ar="الأكثر مبيعاً" data-en="Best Sellers">الأكثر مبيعاً</h2>
-      <div id="products-grid" class="products-grid"></div>
-    </section>
+    <!-- المحتوى الرئيسي -->
+    <main id="main-content">
+        <!-- الرئيسية -->
+        <section id="home-view" class="view active">
+            <h2 class="section-title" data-ar="الأقسام" data-en="Categories">الأقسام</h2>
+            <div id="categories-grid" class="categories-grid"></div>
+            <h2 class="section-title" data-ar="المنتجات" data-en="Products">المنتجات</h2>
+            <div id="products-grid" class="products-grid"></div>
+        </section>
 
-    <!-- صفحة السلة -->
-    <section id="cart-view" class="view">
-      <h2 class="section-title" data-ar="سلة المشتريات" data-en="Shopping Cart">سلة المشتريات</h2>
-      <div id="cart-items"></div>
-      <div class="cart-summary" id="cart-summary" style="display: none;">
-        <h3 data-ar="الإجمالي: " data-en="Total: ">الإجمالي: </h3>
-        <h3 id="cart-total">0 EGP</h3>
-        <button class="checkout-btn" id="checkout-btn" data-ar="إتمام الطلب عبر واتساب" data-en="Checkout via WhatsApp">إتمام الطلب عبر واتساب</button>
-      </div>
-      <div id="empty-cart-msg" class="empty-state" data-ar="السلة فاضية!" data-en="Cart is empty!">السلة فاضية!</div>
-    </section>
+        <!-- السلة -->
+        <section id="cart-view" class="view">
+            <h2 class="section-title" data-ar="سلة المشتريات" data-en="Shopping Cart">سلة المشتريات</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary" id="cart-summary" style="display: none;">
+                <h3 data-ar="الإجمالي: " data-en="Total: ">الإجمالي: </h3>
+                <h3 id="cart-total">0 EGP</h3>
+                <button class="checkout-btn" id="checkout-btn" data-ar="إتمام الطلب عبر واتساب" data-en="Checkout via WhatsApp">إتمام الطلب عبر واتساب</button>
+            </div>
+            <div id="empty-cart-msg" class="empty-state" data-ar="السلة فاضية!" data-en="Cart is empty!">السلة فاضية!</div>
+        </section>
 
-    <!-- صفحة الحساب -->
-    <section id="account-view" class="view">
-      <h2 class="section-title" data-ar="حسابي" data-en="My Account">حسابي</h2>
-      <div class="profile-card">
-        <input type="text" id="user-name" placeholder="الاسم بالكامل" data-ar="الاسم بالكامل" data-en="Full Name">
-        <input type="tel" id="user-phone" placeholder="رقم الموبايل" data-ar="رقم الموبايل" data-en="Phone Number">
-        <input type="text" id="user-address" placeholder="العنوان بالتفصيل" data-ar="العنوان بالتفصيل" data-en="Detailed Address">
-        <button id="save-profile" data-ar="حفظ البيانات" data-en="Save Data">حفظ البيانات</button>
-      </div>
+        <!-- الإعدادات -->
+        <section id="account-view" class="view">
+            <h2 class="section-title" data-ar="الإعدادات والحساب" data-en="Settings & Account">الإعدادات والحساب</h2>
 
-      <div class="contact-section">
-        <a href="https://wa.me/201096348075" target="_blank" class="whatsapp-btn">
-          💬 <span data-ar="تواصل معنا واتساب" data-en="Contact us on WhatsApp">تواصل معنا واتساب</span>
-        </a>
-        <a href="https://maps.app.goo.gl/quEX7XdhhWCfj1zXA" target="_blank" class="map-btn">
-          📍 <span data-ar="موقعنا على الخريطة" data-en="Our Location on Maps">موقعنا على الخريطة</span>
-        </a>
-      </div>
-    </section>
-  </main>
+            <!-- معلومات شخصية -->
+            <div class="settings-card">
+                <h3 data-ar="المعلومات الشخصية" data-en="Personal Information">المعلومات الشخصية</h3>
+                <input type="text" id="user-name" placeholder="الاسم بالكامل" data-ar="الاسم بالكامل" data-en="Full Name">
+                <input type="tel" id="user-phone" placeholder="رقم الموبايل" data-ar="رقم الموبايل" data-en="Phone Number">
+                <input type="text" id="user-address" placeholder="العنوان بالتفصيل" data-ar="العنوان بالتفصيل" data-en="Detailed Address">
+                <button id="save-profile" class="primary-btn" data-ar="حفظ البيانات" data-en="Save Data">حفظ البيانات</button>
+            </div>
 
-  <!-- الشريط السفلي الثابت -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-target="home-view">
-      <span class="nav-icon">🏠</span>
-      <span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
-    </button>
-    <button class="nav-btn" data-target="cart-view">
-      <span class="nav-icon">🛒</span>
-      <span data-ar="السلة" data-en="Cart">السلة</span>
-      <span id="cart-badge" class="badge">0</span>
-    </button>
-    <button class="nav-btn" data-target="account-view">
-      <span class="nav-icon">👤</span>
-      <span data-ar="حسابي" data-en="Account">حسابي</span>
-    </button>
-  </nav>
+            <!-- إعدادات التطبيق -->
+            <div class="settings-card">
+                <h3 data-ar="إعدادات التطبيق" data-en="App Settings">إعدادات التطبيق</h3>
+                <div class="settings-row">
+                    <span data-ar="الوضع الليلي" data-en="Dark Mode">الوضع الليلي</span>
+                    <button id="theme-toggle-settings" class="toggle-btn">🌙</button>
+                </div>
+                <div class="settings-row">
+                    <span data-ar="اللغة" data-en="Language">اللغة</span>
+                    <button id="lang-toggle-settings" class="toggle-btn">EN</button>
+                </div>
+                <div class="settings-row">
+                    <span data-ar="التنبيهات" data-en="Notifications">التنبيهات</span>
+                    <button id="notification-toggle" class="toggle-btn">🔔</button>
+                </div>
+            </div>
 
-  <script src="app.js"></script>
+            <!-- تحميل التطبيق -->
+            <div class="settings-card">
+                <h3 data-ar="تطبيق الموبايل" data-en="Mobile App">تطبيق الموبايل</h3>
+                <p data-ar="ثبت التطبيق على جهازك للوصول السريع" data-en="Install the app on your device for quick access">ثبت التطبيق على جهازك للوصول السريع</p>
+                <button id="install-app-btn" class="primary-btn" data-ar="تحميل التطبيق الآن" data-en="Download App Now">تحميل التطبيق الآن</button>
+            </div>
+
+            <!-- التواصل والخريطة -->
+            <div class="contact-section">
+                <a href="https://wa.me/201096348075" target="_blank" class="whatsapp-btn">
+                    💬 <span data-ar="تواصل معنا واتساب" data-en="Contact us on WhatsApp">تواصل معنا واتساب</span>
+                </a>
+                <a href="https://maps.app.goo.gl/quEX7XdhhWCfj1zXA" target="_blank" class="map-btn">
+                    📍 <span data-ar="موقعنا على الخريطة" data-en="Our Location on Maps">موقعنا على الخريطة</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- الشريط السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-btn active" data-target="home-view">
+            <span class="nav-icon">🏠</span>
+            <span data-ar="الرئيسية" data-en="Home">الرئيسية</span>
+        </button>
+        <button class="nav-btn" data-target="cart-view">
+            <span class="nav-icon">🛒</span>
+            <span data-ar="السلة" data-en="Cart">السلة</span>
+            <span id="cart-badge" class="badge">0</span>
+        </button>
+        <button class="nav-btn" data-target="account-view">
+            <span class="nav-icon">⚙️</span>
+            <span data-ar="الإعدادات" data-en="Settings">الإعدادات</span>
+        </button>
+    </nav>
+
+    <script src="app.js"></script>
 </body>
   </html>
