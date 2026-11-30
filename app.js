@@ -1,4 +1,4 @@
-// ================= قاعدة البيانات الكاملة بالصور الحقيقية =================
+// ================= 1. قاعدة البيانات الكاملة بالصور الحقيقية =================
 const productsData = [
     // --- قسم الألبان والبيض ---
     { id: 1, category: "dairy", title: "حليب جهينة كامل الدسم 1 لتر", price: 46, image: "https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=80" },
@@ -123,7 +123,7 @@ const categoriesData = [
     { id: "care", nameAr: "العناية والمنظفات", nameEn: "Personal Care", icon: "🧴" }
 ];
 
-// ================= المتغيرات الأساسية =================
+// ================= 2. المتغيرات الأساسية =================
 let cart = JSON.parse(localStorage.getItem('zad_cart')) || [];
 let currentLang = localStorage.getItem('zad_lang') || 'ar';
 let currentCategory = 'all';
@@ -136,8 +136,9 @@ const cartTotalEl = document.getElementById('cart-total');
 const cartBadge = document.getElementById('cart-badge');
 const emptyCartMsg = document.getElementById('empty-cart-msg');
 const cartSummary = document.getElementById('cart-summary');
+const checkoutModal = document.getElementById('checkout-modal');
 
-// ================= شاشة الترحيب =================
+// ================= 3. شاشة الترحيب =================
 window.addEventListener('load', () => {
     setTimeout(() => {
         const splash = document.getElementById('splash-screen');
@@ -145,19 +146,27 @@ window.addEventListener('load', () => {
     }, 2000);
 });
 
-// ================= تهيئة التطبيق =================
+// ================= 4. تهيئة التطبيق =================
 function init() {
     renderCategories();
     renderProducts();
     updateCartUI();
     applyLanguage();
-    loadCheckoutData(); // تحميل بيانات التوصيل المحفوظة مسبقاً
+    loadCheckoutData();
 }
 
-// ================= عرض الأقسام =================
+// ================= 5. عرض الأقسام =================
 function renderCategories() {
     categoriesGrid.innerHTML = '';
     categoriesData.forEach(cat => {
         const div = document.createElement('div');
         div.className = `category-card ${currentCategory === cat.id ? 'active' : ''}`;
-        div.innerHTML =
+        div.innerHTML = `<span class="category-icon">${cat.icon}</span>
+                         <span>${currentLang === 'ar' ? cat.nameAr : cat.nameEn}</span>`;
+        div.onclick = () => {
+            currentCategory = cat.id;
+            renderCategories();
+            renderProducts();
+            document.querySelector('.products-grid').scrollIntoView({behavior: 'smooth'});
+        };
+        categoriesGr
